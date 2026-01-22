@@ -1,49 +1,66 @@
-# Event Emitter: Async Search
+# Event Emitter: Búsqueda Asíncrona
 
-## Class Definition
-Create a module, search.js, and implement the following set of functionalities:
+## 📚 ¿Qué enseña esta app?
 
-- The file should export a class Search as the default export of the module, and it should inherit from the EventEmitter class.
+Esta aplicación es un proyecto educativo que demuestra **conceptos fundamentales de Node.js**:
 
-### Events:
+- **EventEmitter**: Cómo crear clases que heredan de EventEmitter para implementar el patrón Observer
+- **Programación Asíncrona**: Manejo de operaciones asíncronas con async/await
+- **Gestión de Eventos**: Emisión y escucha de eventos personalizados
+- **Manejo de Errores**: Tratamiento de errores en operaciones asíncronas mediante eventos
 
-- Methods
-  - searchCount - Argument, term. 
-    
-    Accepts the searchTerm [STRING] as the argument, and it internally makes use of the predefined API service in order to fetch the count of the matches.
-      - If the searchTerm passed to the function is undefined, the function should emit the event `SEARCH_ERROR` with an object containing the message property `INVALID_TERM`, and then immediately return without executing further.
-    ```
-    {message: 'INVALID_TERM', term : searchTerm}
-    // search term is the term passed to the searchCount function
-    ```
-    
-- Emits
-  - `SEARCH_STARTED` - Emitted immediately when searchCount function is called. The searchTerm should be passed to the callback function of the event handler.
-  
-  - `SEARCH_SUCCESS` - Emitted if the countMatches method resolved with a result successfully. The callback function of the event handler should accept an object with the following properties:
-      ```
-      {count: count, term : searchTerm}
-      // Where count is the result returned by the countMatches API
-      ```
-  - `SEARCH_ERROR` - Emitted if the searchTerm passed to the searchCount function is undefined or the countMatches method rejects with an error.
-  The callback function of the event handler should accept an object with the following properties:
-    ```
-    {message: error message, term : searchTerm}
-    // search term is the term passed to the searchCount function
-    ```
----   
-_NOTE: The API service file, mock-api.js, is present in the root folder of the project and has a single method, countMatches, that accepts searchTerm as input and returns a Promise. The Promise either resolves with a counted number of the matches, or it rejects with a JavaScript Error object. To test rejection for this method, you can pass searchTerm 'error' to the countMatches function._
+## 🎯 ¿Qué hace?
 
-### Example Implementation
+La aplicación implementa una clase `Search` que:
 
-Please open the file `index.js` for example implementation.
+1. Realiza búsquedas asíncronas simuladas usando una API mock
+2. Emite eventos en diferentes etapas del proceso de búsqueda
+3. Maneja errores de forma elegante mediante eventos
 
-## Project Specifications
+### Eventos emitidos:
 
-**Read-Only Paths**
-- test
+- `SEARCH_STARTED` - Cuando inicia una búsqueda
+- `SEARCH_SUCCESS` - Cuando la búsqueda se completa exitosamente
+- `SEARCH_ERROR` - Cuando ocurre un error (término inválido o error de API)
 
-**Commands**
-- run: `npm start`
-- install: `npm install`
-- test: `npm test`
+## 🚀 Uso
+
+```bash
+# Instalar dependencias
+npm install
+
+# Ejecutar la aplicación
+npm start
+
+# Ejecutar tests
+npm test
+```
+
+## 💡 Ejemplo de código
+
+```javascript
+const Search = require('./search');
+const search = new Search();
+
+// Escuchar eventos
+search.on('SEARCH_STARTED', (term) => {
+    console.log('Búsqueda iniciada:', term);
+});
+
+search.on('SEARCH_SUCCESS', (result) => {
+    console.log(`Encontrados ${result.count} resultados para "${result.term}"`);
+});
+
+search.on('SEARCH_ERROR', (result) => {
+    console.log(`Error: ${result.message}`);
+});
+
+// Realizar búsquedas
+search.searchCount('test');
+```
+
+## 📝 Archivos principales
+
+- `search.js` - Clase Search que extiende EventEmitter
+- `index.js` - Ejemplo de implementación
+- `mock-api.js` - API simulada para pruebas
